@@ -95,7 +95,6 @@ train_loader = torch.utils.data.DataLoader(train_data, batch_size=args.batch_siz
 valid_loader = torch.utils.data.DataLoader(valid_data, batch_size=args.test_batch_size, shuffle=False, **kwargs)
 test1_loader = torch.utils.data.DataLoader(test1_data, batch_size=args.test_batch_size, shuffle=False, **kwargs)
 # 记录模型参数日志
-# writer = SummaryWriter(log_dir=r'E:\package\W\代码\ISTSNet(1)\ISTSNet\log\ISTSNet_gabor\BOSS\AEECL\0.4bpp\\')
 writer = SummaryWriter(log_dir=log_dir)
 
 # 引入模型
@@ -198,8 +197,6 @@ def train(epoch):
     scheduler.step()
 
     # 保存权重
-    # 记得修改PARAMS_PATH
-    # PARAMS_PATH = r'E:\package\W\代码\ISTSNet(1)\ISTSNet\Params\ISTSNet_gabor\BOSS\AEECL\0.4bpp\\' + str(i) + '.pt'
     PARAMS_PATH = pt_path + str(i) + '.pt'
     all_state = {
         'original_state': model.state_dict(),
@@ -219,10 +216,8 @@ def test(epoch):
                 data, target = data.cuda(), target.cuda()
             data, target = Variable(data), Variable(target)
             output = model(data)
-            # test_loss += F.nll_loss(F.log_softmax(output, dim=1), target, reduction='sum').item()
             pred = output.max(dim=1, keepdim=True)[1]
             correct += pred.eq(target.view_as(pred)).sum().item()
-    # test_loss /= len(test1_loader.dataset)
     accu = float(correct) / len(test1_loader.dataset)
 
     print('Test set: Accuracy: {}/{} ({:.6f}%)\n'.format(correct, len(test1_loader.dataset), 100. * accu))
@@ -304,7 +299,7 @@ def valid_mulit(epoch):
     print('Valid set 漏检率(FNR): {}/{} ({:.6f})'.format(S - P, S, FNR))  # 名称定义来自于软件学报论文，假阴率，载密图像误判成载体图像
     writer.add_scalar("valid_loss", valid_loss, epoch)
     writer.add_scalar("valid_accuracy", accu, epoch)
-    writer.add_scalar("FPR", FPR, epoch)  # 写反了！！！
+    writer.add_scalar("FPR", FPR, epoch)
     writer.add_scalar("FNR", FNR, epoch)
     return accu, valid_loss
 
@@ -324,12 +319,9 @@ if __name__ == '__main__':
         all_state = torch.load(statePath)
 
         original_state = all_state['original_state']
-        # optimizer_state = all_state['optimizer_state']
-        # epoch = all_state['epoch']
 
         model.load_state_dict(original_state)
-        # optimizer.load_state_dict(optimizer_state)
-        #
+
         startEpoch = 1
 
 
@@ -337,8 +329,6 @@ if __name__ == '__main__':
         startEpoch = 1
     for i in range(startEpoch, args.epochs+1):
         train(i)
-        # a =args.log_dir'+str(i)+'.pkl'
-        # torch.save(model.state_dict(), a)
         t3 = time()
         valid(i)
         t4 = time()

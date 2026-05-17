@@ -107,9 +107,9 @@ class Tee:
 
 def send_email(subject, body, file_path):
     # 邮箱和密码
-    from_email = 'linxs_624@126.com'  # 更改为您的发件邮箱
-    password = 'JUIBLFXMOIRONYTV'  # 更改为您的邮箱密码
-    to_email = '3358001428@qq.com'  # 更改为收件人邮箱
+    from_email = '*******'  # 更改为您的发件邮箱
+    password = '*******  # 更改为您的邮箱密码
+    to_email = '*******'  # 更改为收件人邮箱
 
     # 创建 MIME 多部分消息体
     message = MIMEMultipart()

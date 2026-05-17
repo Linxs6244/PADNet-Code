@@ -42,7 +42,7 @@ parser.add_argument('--seed', type=int, default=1, metavar='S',
                     help='random seed (default: 1)')
 parser.add_argument('--log-interval', type=int, default=175, metavar='N',
                     help='how many batches to wait before logging training status')  # 跑多少次batch进行一次日志记录
-parser.add_argument( '--title',help='Path for saving log',type=str,default=r'padnET_Net2(WOW)实验结果来啦！') # 保存log的地址
+parser.add_argument( '--title',help='Path for saving log',type=str,default=r'PADNet实验结果来啦！') # 保存log的地址
 parser.add_argument( '--path',help='Path for saving log',type=str,default=r'保存log的地址\\') # 保存log的地址
 parser.add_argument( '--dataset',help='Path for saving log',type=str,default=r'# 保存DataSet的地址') # 保存DataSet的地址
 parser.add_argument( '-l','--statePath',help='Path for loading model state',type=str,default=r'') # 用于恢复训练（如果没有，则不填 用于恢复训练）
@@ -95,7 +95,6 @@ train_loader = torch.utils.data.DataLoader(train_data, batch_size=args.batch_siz
 valid_loader = torch.utils.data.DataLoader(valid_data, batch_size=args.test_batch_size, shuffle=False, **kwargs)
 test1_loader = torch.utils.data.DataLoader(test1_data, batch_size=args.test_batch_size, shuffle=False, **kwargs)
 # 记录模型参数日志
-# writer = SummaryWriter(log_dir=r'E:\package\W\代码\ISTSNet(1)\ISTSNet\log\ISTSNet_gabor\BOSS\AEECL\0.4bpp\\')
 writer = SummaryWriter(log_dir=log_dir)
 
 # 引入模型
@@ -141,7 +140,7 @@ for param_item in params:
 param_groups = [{'params': params_wd, 'weight_decay': args.weight_decay}, {'params': params_rest}]
 optimizer = optim.SGD(param_groups, lr=args.lr, momentum=args.momentum)  #  设置程序优化器，使用SGD算法优化
 #  动态调整学习率函数，milestones为一个数组，gamma为倍数，如果learning rate开始为0.01 ，则当epoch为90时变为0.001
-DECAY_EPOCH = [100, 160, 200]
+DECAY_EPOCH = [100, 160, 180]
 scheduler = optim.lr_scheduler.MultiStepLR(optimizer, milestones=DECAY_EPOCH, gamma=0.1)
 
 def train(epoch):
